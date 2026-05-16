@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Tischkraftwerk — Der Tisch, der mehr kann als nur herumstehen | HeiTech Innovation</title>
+<meta name="description" content="Balkonkraftwerk + Tischbeine = Tischkraftwerk. Mieterfreundlich, mobil, zertifiziert nach DIN VDE V 0126-95. Made in Germany." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b0f1a;
+    --ink-2:#171c2c;
+    --sun:#ffb347;
+    --sun-2:#ff7a18;
+    --sun-3:#ffe27a;
+    --sky:#5ac8fa;
+    --leaf:#3fa66c;
+    --cream:#fff8ec;
+    --glass:rgba(255,255,255,.08);
+    --line:rgba(255,255,255,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--ink);color:var(--cream);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--sun);color:var(--ink)}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  /* ===== custom cursor light ===== */
+  .cursor-light{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(380px circle at var(--mx,50%) var(--my,30%),rgba(255,179,71,.18),transparent 60%);transition:background .15s}
+
+  /* ===== nav ===== */
+  nav.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px 40px;backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(11,15,26,.6),transparent);transition:padding .3s,background .3s}
+  nav.top.scrolled{padding:14px 40px;background:rgba(11,15,26,.85)}
+  .logo{display:flex;align-items:center;gap:12px;font-family:'Fraunces',serif;font-weight:700;font-size:22px;letter-spacing:-.02em}
+  .logo .mark{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--sun-3),var(--sun-2) 70%);box-shadow:0 0 20px rgba(255,122,24,.6),inset 0 0 10px rgba(255,255,255,.4);animation:spin 40s linear infinite}
+  nav.top ul{display:flex;gap:34px;list-style:none;font-size:14px;font-weight:500}
+  nav.top ul a{opacity:.78;transition:opacity .2s,color .2s;position:relative}
+  nav.top ul a:hover{opacity:1;color:var(--sun-3)}
+  nav.top ul a::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;background:var(--sun);transition:width .3s}
+  nav.top ul a:hover::after{width:100%}
+  .nav-cta{padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,var(--sun),var(--sun-2));color:var(--ink);font-weight:600;font-size:14px;transition:transform .2s,box-shadow .2s}
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(255,122,24,.4)}
+  @media(max-width:880px){nav.top ul{display:none}nav.top{padding:16px 22px}}
+
+  /* ===== hero ===== */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 40px 80px;overflow:hidden;isolation:isolate}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 70% 0%,rgba(255,178,71,.22),transparent 55%),radial-gradient(ellipse 60% 40% at 20% 90%,rgba(90,200,250,.10),transparent 60%);z-index:-2}
+  .hero .stars{position:absolute;inset:0;z-index:-1;background-image:radial-gradient(1px 1px at 12% 22%,rgba(255,255,255,.7),transparent),radial-gradient(1px 1px at 88% 18%,rgba(255,255,255,.5),transparent),radial-gradient(1px 1px at 55% 70%,rgba(255,255,255,.6),transparent),radial-gradient(1.5px 1.5px at 30% 80%,rgba(255,255,255,.4),transparent),radial-gradient(1px 1px at 78% 55%,rgba(255,255,255,.4),transparent);animation:twinkle 6s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.5}50%{opacity:1}}
+
+  .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;width:100%;max-width:1320px;margin:0 auto}
+  @media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:30px}}
+
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;background:var(--glass);backdrop-filter:blur(10px)}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--leaf);box-shadow:0 0 12px var(--leaf);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.6}}
+
+  h1.headline{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(44px,7vw,96px);line-height:.95;letter-spacing:-.035em;margin:24px 0 22px}
+  h1.headline .accent{background:linear-gradient(120deg,var(--sun-3) 0%,var(--sun) 40%,var(--sun-2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic;font-weight:500}
+  h1.headline .word{display:inline-block;opacity:0;transform:translateY(40px) rotate(2deg);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:translateY(0) rotate(0)}}
+
+  .sub{font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:rgba(255,248,236,.78);max-width:560px;margin-bottom:36px}
+  .equation{display:inline-flex;align-items:center;gap:14px;padding:14px 22px;border:1px solid var(--line);border-radius:14px;background:var(--glass);backdrop-filter:blur(10px);font-family:'Fraunces',serif;font-size:18px;margin-bottom:36px}
+  .equation .op{color:var(--sun);font-weight:700}
+  .equation .res{color:var(--sun-3);font-weight:700;font-style:italic}
+
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .3s,background .2s;cursor:pointer;border:none}
+  .btn.primary{background:linear-gradient(135deg,var(--sun),var(--sun-2));color:var(--ink);box-shadow:0 14px 40px rgba(255,122,24,.35)}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 20px 50px rgba(255,122,24,.55)}
+  .btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--line)}
+  .btn.ghost:hover{background:var(--glass);border-color:var(--sun)}
+  .btn .arr{transition:transform .2s}
+  .btn:hover .arr{transform:translateX(4px)}
+
+  /* ===== sun visual ===== */
+  .sun-stage{position:relative;aspect-ratio:1;max-width:560px;justify-self:end;width:100%}
+  .sun-stage svg{width:100%;height:100%;overflow:visible}
+  .sun-core{transform-origin:center;animation:spin 60s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .ray{transform-origin:300px 300px;animation:raypulse 4s ease-in-out infinite}
+  .ray:nth-child(2n){animation-delay:.4s}
+  .ray:nth-child(3n){animation-delay:.8s}
+  @keyframes raypulse{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+  .table-silhouette{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:80%;animation:float 6s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-10px)}}
+
+  /* ===== floating particles ===== */
+  .spark{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--sun-3);box-shadow:0 0 10px var(--sun-3);opacity:.7;pointer-events:none;animation:rise-spark 9s linear infinite}
+  @keyframes rise-spark{0%{transform:translateY(20vh) translateX(0);opacity:0}10%{opacity:.8}90%{opacity:.8}100%{transform:translateY(-110vh) translateX(40px);opacity:0}}
+
+  /* ===== sections ===== */
+  section{position:relative;padding:140px 40px}
+  .container{max-width:1280px;margin:0 auto}
+  .section-head{max-width:760px;margin-bottom:80px}
+  .label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sun);font-weight:600;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+  .label::before{content:"";width:36px;height:1px;background:var(--sun)}
+  h2{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(36px,5vw,68px);line-height:1.02;letter-spacing:-.03em;margin-bottom:22px}
+  h2 em{font-style:italic;color:var(--sun-3);font-weight:500}
+  .section-head p{font-size:18px;line-height:1.6;color:rgba(255,248,236,.72)}
+
+  /* ===== stats marquee ===== */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:50px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 40px;max-width:1280px;margin:0 auto}
+  @media(max-width:780px){.stats{grid-template-columns:repeat(2,1fr);margin:0 20px}}
+  .stat{padding:10px 0}
+  .stat .num{font-family:'Fraunces',serif;font-size:clamp(40px,5vw,68px);font-weight:700;line-height:1;background:linear-gradient(180deg,var(--cream),var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.02em}
+  .stat .unit{font-family:'Fraunces',serif;font-size:24px;color:var(--sun);margin-left:6px}
+  .stat .lbl{margin-top:8px;font-size:13px;color:rgba(255,248,236,.6);letter-spacing:.06em;text-transform:uppercase}
+
+  /* ===== products ===== */
+  .product-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media(max-width:880px){.product-grid{grid-template-columns:1fr}}
+  .card{position:relative;padding:46px;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);overflow:hidden;transition:transform .4s,border-color .4s;backdrop-filter:blur(12px)}
+  .card::before{content:"";position:absolute;inset:0;background:radial-gradient(600px circle at var(--cx,50%) var(--cy,50%),rgba(255,179,71,.12),transparent 50%);opacity:0;transition:opacity .4s;pointer-events:none}
+  .card:hover{transform:translateY(-6px);border-color:rgba(255,179,71,.35)}
+  .card:hover::before{opacity:1}
+  .card .tag{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sun-3);margin-bottom:24px}
+  .card h3{font-family:'Fraunces',serif;font-size:42px;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+  .card .meta{color:rgba(255,248,236,.6);margin-bottom:32px;font-size:15px}
+  .specs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:32px}
+  .spec{padding:18px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--line)}
+  .spec .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,248,236,.5);margin-bottom:6px}
+  .spec .v{font-family:'Fraunces',serif;font-size:22px;font-weight:600}
+  .card .tech{font-size:14px;line-height:1.6;color:rgba(255,248,236,.7);padding-top:24px;border-top:1px dashed var(--line)}
+  .card .tech b{color:var(--sun-3);font-weight:600}
+
+  .card.custom{grid-column:span 2;text-align:center;background:linear-gradient(135deg,rgba(255,122,24,.18),rgba(90,200,250,.08));border:1px solid rgba(255,179,71,.3)}
+  @media(max-width:880px){.card.custom{grid-column:span 1}}
+  .card.custom h3{font-size:48px;margin-bottom:14px}
+  .card.custom .meta{font-size:17px;max-width:600px;margin:0 auto 28px}
+  .pills{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .pill{padding:10px 18px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:rgba(0,0,0,.25)}
+  .pill::before{content:"✦ ";color:var(--sun)}
+
+  /* ===== how it works ===== */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:step}
+  @media(max-width:880px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:540px){.steps{grid-template-columns:1fr}}
+  .step{padding:36px 28px;border-radius:22px;background:var(--glass);border:1px solid var(--line);position:relative;transition:transform .3s,background .3s}
+  .step:hover{transform:translateY(-4px);background:rgba(255,255,255,.1)}
+  .step::before{counter-increment:step;content:"0" counter(step);font-family:'Fraunces',serif;font-size:60px;font-weight:700;line-height:1;background:linear-gradient(135deg,var(--sun-3),var(--sun-2));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.85;display:block;margin-bottom:18px}
+  .step h4{font-family:'Fraunces',serif;font-size:22px;font-weight:600;margin-bottom:10px}
+  .step p{font-size:14px;line-height:1.6;color:rgba(255,248,236,.7)}
+
+  /* ===== faq ===== */
+  .faq-list{max-width:920px;margin:0 auto}
+  details.faq{border-top:1px solid var(--line);padding:28px 0;cursor:pointer;transition:padding .3s}
+  details.faq:last-of-type{border-bottom:1px solid var(--line)}
+  details.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;font-family:'Fraunces',serif;font-size:clamp(20px,2.2vw,28px);font-weight:500;letter-spacing:-.01em;transition:color .2s}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary:hover{color:var(--sun-3)}
+  details.faq summary .plus{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex-shrink:0;transition:transform .3s,background .3s;font-size:18px}
+  details[open] .plus{transform:rotate(45deg);background:var(--sun);color:var(--ink);border-color:var(--sun)}
+  details.faq .ans{padding-top:18px;color:rgba(255,248,236,.75);line-height:1.7;font-size:17px;max-width:720px}
+  details.faq .ans ul{margin-top:10px;padding-left:20px}
+  details.faq .ans ul li{margin-bottom:4px}
+
+  /* ===== locations ===== */
+  .locations{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:880px){.locations{grid-template-columns:repeat(2,1fr)}}
+  .loc{padding:34px 24px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);text-align:center;transition:transform .3s,border-color .3s}
+  .loc:hover{transform:translateY(-4px);border-color:var(--sun)}
+  .loc .pin{width:42px;height:42px;margin:0 auto 16px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,var(--sun),var(--sun-2));box-shadow:0 0 24px rgba(255,122,24,.5)}
+  .loc h5{font-family:'Fraunces',serif;font-size:20px;font-weight:600;margin-bottom:6px}
+  .loc small{color:rgba(255,248,236,.5);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+
+  /* ===== CTA banner ===== */
+  .cta-banner{margin:0 40px;padding:80px 60px;border-radius:32px;background:linear-gradient(135deg,#ffb347 0%,#ff7a18 50%,#ff5470 100%);color:var(--ink);position:relative;overflow:hidden;max-width:1280px;margin:0 auto}
+  .cta-banner::before{content:"";position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.4),transparent 60%);animation:spin 30s linear infinite}
+  .cta-banner h2{color:var(--ink);max-width:780px;position:relative;z-index:1}
+  .cta-banner p{position:relative;z-index:1;font-size:19px;max-width:620px;margin-bottom:30px;color:rgba(11,15,26,.78)}
+  .cta-banner .btn.primary{background:var(--ink);color:var(--cream);position:relative;z-index:1}
+  .cta-banner .btn.primary:hover{box-shadow:0 14px 40px rgba(0,0,0,.4)}
+
+  /* ===== contact + footer ===== */
+  .contact{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:start}
+  @media(max-width:880px){.contact{grid-template-columns:1fr}}
+  .contact-card{padding:40px;border-radius:24px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px)}
+  .contact-item{display:flex;gap:18px;align-items:start;margin-bottom:24px}
+  .contact-item .ico{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--sun),var(--sun-2));display:grid;place-items:center;flex-shrink:0;color:var(--ink)}
+  .contact-item .ico svg{width:20px;height:20px}
+  .contact-item h6{font-size:13px;color:rgba(255,248,236,.55);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+  .contact-item a,.contact-item p{font-family:'Fraunces',serif;font-size:20px;font-weight:500}
+  .contact-item a:hover{color:var(--sun-3)}
+
+  footer{padding:60px 40px 40px;border-top:1px solid var(--line);margin-top:80px}
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;max-width:1280px;margin:0 auto}
+  .foot small{color:rgba(255,248,236,.45);font-size:13px}
+  .foot ul{display:flex;gap:24px;list-style:none;font-size:13px}
+  .foot ul a:hover{color:var(--sun-3)}
+
+  /* ===== reveal ===== */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:translateY(0)}
+
+  /* ===== scroll progress ===== */
+  .progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--sun-3),var(--sun-2));z-index:100;width:0;transition:width .1s}
+
+  /* ===== sun set bg shift ===== */
+  body{transition:background 1s}
+</style>
+</head>
+<body>
+<div class="cursor-light" aria-hidden="true"></div>
+<div class="progress" id="prog"></div>
+
+<nav class="top" id="nav">
+  <div class="logo"><span class="mark"></span>Tischkraftwerk<span style="opacity:.5;font-weight:400;font-size:14px;margin-left:6px">by HeiTech</span></div>
+  <ul>
+    <li><a href="#produkte">Produkte</a></li>
+    <li><a href="#wie">Wie es funktioniert</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#standorte">Standorte</a></li>
+  </ul>
+  <a class="nav-cta" href="#kontakt">4 Wochen testen →</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="stars"></div>
+  <div id="sparkfield"></div>
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>Made in Germany · DIN VDE V 0126-95 zertifiziert</span>
+      <h1 class="headline">
+        <span class="word" style="animation-delay:.05s">Der</span>
+        <span class="word" style="animation-delay:.15s">Tisch,</span>
+        <span class="word" style="animation-delay:.25s">der</span>
+        <span class="word" style="animation-delay:.35s">mehr</span>
+        <span class="word" style="animation-delay:.45s">kann</span>
+        <span class="word" style="animation-delay:.55s">als</span><br>
+        <span class="word accent" style="animation-delay:.7s">nur herumstehen.</span>
+      </h1>
+      <p class="sub">Sonne sammeln, Kaffee trinken, Strom sparen — alles am selben Möbelstück. Das Tischkraftwerk ist ein vollwertiges Balkonkraftwerk, das wie ein Tisch aussieht. Mieterfreundlich. Mobil. Belastbar bis 150 kg.</p>
+      <div class="equation">
+        Balkonkraftwerk <span class="op">+</span> Tischbeine <span class="op">=</span> <span class="res">Tischkraftwerk</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn primary" href="#produkte">Varianten ansehen <span class="arr">→</span></a>
+        <a class="btn ghost" href="#kontakt">Unverbindlich testen</a>
+      </div>
+    </div>
+    <div class="sun-stage" aria-hidden="true">
+      <svg viewBox="0 0 600 600">
+        <defs>
+          <radialGradient id="suncore" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff4c4"/>
+            <stop offset="40%" stop-color="#ffd87a"/>
+            <stop offset="75%" stop-color="#ff9a3c"/>
+            <stop offset="100%" stop-color="#ff5e1a"/>
+          </radialGradient>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(255,200,100,.6)"/>
+            <stop offset="100%" stop-color="rgba(255,200,100,0)"/>
+          </radialGradient>
+        </defs>
+        <!-- outer glow -->
+        <circle cx="300" cy="300" r="280" fill="url(#glow)"/>
+        <!-- rays -->
+        <g class="sun-core">
+          <g id="rays"></g>
+          <!-- core -->
+          <circle cx="300" cy="300" r="120" fill="url(#suncore)"/>
+          <circle cx="300" cy="300" r="120" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1"/>
+          <!-- inner sparkle -->
+          <circle cx="270" cy="270" r="18" fill="rgba(255,255,255,.35)"/>
+        </g>
+        <!-- horizon line -->
+        <line x1="0" y1="520" x2="600" y2="520" stroke="rgba(255,179,71,.3)" stroke-dasharray="4 6"/>
+      </svg>
+      <!-- table silhouette under sun -->
+      <svg class="table-silhouette" viewBox="0 0 400 120">
+        <rect x="20" y="20" width="360" height="14" rx="3" fill="url(#panel)"/>
+        <defs>
+          <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1a2238"/>
+            <stop offset="50%" stop-color="#2a3a6a"/>
+            <stop offset="100%" stop-color="#0f1428"/>
+          </linearGradient>
+        </defs>
+        <!-- panel grid -->
+        <g stroke="rgba(90,200,250,.25)" stroke-width=".6">
+          <line x1="20" y1="27" x2="380" y2="27"/>
+          <line x1="80" y1="20" x2="80" y2="34"/>
+          <line x1="140" y1="20" x2="140" y2="34"/>
+          <line x1="200" y1="20" x2="200" y2="34"/>
+          <line x1="260" y1="20" x2="260" y2="34"/>
+          <line x1="320" y1="20" x2="320" y2="34"/>
+        </g>
+        <!-- legs -->
+        <rect x="40" y="34" width="6" height="80" fill="#0b0f1a"/>
+        <rect x="354" y="34" width="6" height="80" fill="#0b0f1a"/>
+        <rect x="40" y="110" width="320" height="4" fill="rgba(255,255,255,.05)"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- STATS -->
+<div class="stats reveal">
+  <div class="stat"><span class="num" data-count="250">0</span><span class="unit">kWh</span><div class="lbl">pro Jahr · Tischkraftwerk L</div></div>
+  <div class="stat"><span class="num" data-count="150">0</span><span class="unit">kg</span><div class="lbl">Belastbarkeit</div></div>
+  <div class="stat"><span class="num" data-count="4">0</span><span class="unit">Personen</span><div class="lbl">Platz am Tisch</div></div>
+  <div class="stat"><span class="num" data-count="4">0</span><span class="unit">Wochen</span><div class="lbl">unverbindlich testen</div></div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="produkte">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="label">Unsere Varianten</div>
+      <h2>Zwei Größen. Eine <em>Idee.</em></h2>
+      <p>Jedes Tischkraftwerk wird in Deutschland gefertigt und kombiniert geprüfte Solartechnik mit einem stabilen Möbelrahmen. Wahlweise als zertifiziertes Steckersolargerät — Stecker rein, Sonne tanken.</p>
+    </div>
+
+    <div class="product-grid">
+      <article class="card reveal" data-tilt>
+        <span class="tag">Größer · Mehr Ertrag</span>
+        <h3>Tischkraftwerk L</h3>
+        <p class="meta">Das Flaggschiff. 165 × 88 cm Tischfläche.</p>
+        <div class="specs">
+          <div class="spec"><div class="k">Länge</div><div class="v">165 cm</div></div>
+          <div class="spec"><div class="k">Breite</div><div class="v">88 cm</div></div>
+          <div class="spec"><div class="k">Leistung</div><div class="v">315 Wp</div></div>
+          <div class="spec"><div class="k">Ertrag</div><div class="v">~250 kWh/Jahr</div></div>
+        </div>
+        <div class="tech">
+          <b>Modul:</b> SolarFabrik S5 Installer 315 Wp schwarz<br>
+          <b>Wechselrichter:</b> AEConversion 300 VA · Made in Germany
+        </div>
+      </article>
+
+      <article class="card reveal" data-tilt>
+        <span class="tag">Kompakt · Wendig</span>
+        <h3>Tischkraftwerk M</h3>
+        <p class="meta">Der Allrounder. 154,2 × 76,6 cm Tischfläche.</p>
+        <div class="specs">
+          <div class="spec"><div class="k">Länge</div><div class="v">154,2 cm</div></div>
+          <div class="spec"><div class="k">Breite</div><div class="v">76,6 cm</div></div>
+          <div class="spec"><div class="k">Leistung</div><div class="v">260 Wp</div></div>
+          <div class="spec"><div class="k">Stellfläche</div><div class="v">XS</div></div>
+        </div>
+        <div class="tech">
+          <b>Modul:</b> AxSun ax m-64 GG 2.0² infinity RE 260 Wp schwarz<br>
+          <b>Wechselrichter:</b> variiert je nach Verfügbarkeit
+        </div>
+      </article>
+
+      <article class="card custom reveal">
+        <span class="tag">Made-to-order</span>
+        <h3>Dein eigenes Tischkraftwerk.</h3>
+        <p class="meta">Wunschmaße, eigenes Modul, individuelles Design. Wir bauen den Tisch, der zu deinem Balkon, deiner Terrasse oder deiner Lounge passt.</p>
+        <div class="pills">
+          <span class="pill">Wunschmaße</span>
+          <span class="pill">Eigenes Modul</span>
+          <span class="pill">Custom Design</span>
+          <span class="pill">Lounge-Variante</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="wie" style="padding-top:60px">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="label">So einfach geht es</div>
+      <h2>Vom Karton zur <em>eigenen Stromernte</em> — in 30 Minuten.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h4>Bestellen</h4><p>Variante wählen oder individuelle Konfiguration anfragen. Versand deutschlandweit.</p></div>
+      <div class="step reveal"><h4>Aufstellen</h4><p>Tisch entpacken, ausklappen, hinstellen. Kein Bohren. Kein Vermieter. Kein Aufwand.</p></div>
+      <div class="step reveal"><h4>Einstecken</h4><p>Stecker in die Steckdose — als zertifiziertes Steckersolargerät nach DIN VDE V 0126-95.</p></div>
+      <div class="step reveal"><h4>Strom ernten</h4><p>Sonne sammeln, Stromrechnung schrumpfen, Kaffee trinken am eigenen Kraftwerk.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:radial-gradient(ellipse at top,rgba(255,179,71,.06),transparent 60%)">
+  <div class="container">
+    <div class="section-head reveal" style="text-align:center;margin-left:auto;margin-right:auto">
+      <div class="label" style="justify-content:center">Häufige Fragen</div>
+      <h2>Was du wissen <em>willst.</em></h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq reveal"><summary>Wie viel Strom erzeugt das Tischkraftwerk im Jahr?<span class="plus">+</span></summary><div class="ans">Das Tischkraftwerk L produziert ca. <b>250 kWh pro Jahr</b> — abhängig von Ausrichtung, Verschattung und Standort. Genug, um deine Grundlast (Kühlschrank, Router, Standby) zu großen Teilen abzudecken.</div></details>
+      <details class="faq reveal"><summary>Wo kann ich ein Tischkraftwerk besichtigen?<span class="plus">+</span></summary><div class="ans">Nach Terminabsprache an folgenden Standorten:<ul><li>Ehingen</li><li>Munderkingen</li><li>Allmendingen</li><li>Korntal-Münchingen (Lounge-Version)</li></ul></div></details>
+      <details class="faq reveal"><summary>Was kostet der Versand?<span class="plus">+</span></summary><div class="ans">Aktuell <b>150 € Versand und Verpackung</b> zur Kostendeckung. Wir verhandeln täglich an besseren Konditionen — der Tisch ist groß, schwer und verdient eine sichere Anlieferung.</div></details>
+      <details class="faq reveal"><summary>Gibt es Ansprechpartner vor Ort?<span class="plus">+</span></summary><div class="ans">Ja. Unsere Sales Manager sind regional verteilt und in deinem Gebiet persönlich für dich da. Schreib uns — wir verbinden dich mit der richtigen Person.</div></details>
+      <details class="faq reveal"><summary>Ist es ein zertifiziertes Steckersolargerät?<span class="plus">+</span></summary><div class="ans">Auf Wunsch: ja. Ab <b>01.12.2025</b> liefern wir das Tischkraftwerk als zertifiziertes Steckersolargerät <b>nach DIN VDE V 0126-95</b> aus. Einstecken — fertig.</div></details>
+      <details class="faq reveal"><summary>Kann ich es vorher testen?<span class="plus">+</span></summary><div class="ans">Bis zu <b>4 Wochen unverbindlich</b>. Solltest du danach vom Kauf zurücktreten wollen, fallen lediglich die Rücktransportkosten an. Wir sind überzeugt, dass du es behalten willst.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section id="standorte" style="padding-top:40px">
+  <div class="container">
+    <div class="section-head reveal" style="text-align:center;margin-left:auto;margin-right:auto">
+      <div class="label" style="justify-content:center">Besichtigungen</div>
+      <h2>Lieber einmal <em>anfassen</em> als zehnmal googeln.</h2>
+    </div>
+    <div class="locations">
+      <div class="loc reveal"><div class="pin">📍</div><h5>Ehingen</h5><small>Showroom</small></div>
+      <div class="loc reveal"><div class="pin">📍</div><h5>Munderkingen</h5><small>Showroom</small></div>
+      <div class="loc reveal"><div class="pin">📍</div><h5>Allmendingen</h5><small>Showroom</small></div>
+      <div class="loc reveal"><div class="pin">📍</div><h5>Korntal-Münchingen</h5><small>Lounge-Version</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding:60px 40px">
+  <div class="cta-banner reveal">
+    <h2 style="font-size:clamp(34px,4.5vw,56px)">Ein Tisch. Eine Steckdose.<br>Plötzlich <em>deine eigene Energiewende.</em></h2>
+    <p>Reserviere jetzt deine Variante oder lass uns gemeinsam dein individuelles Tischkraftwerk konfigurieren. 4 Wochen testen — und nur behalten, wenn du überzeugt bist.</p>
+    <a class="btn primary" href="#kontakt">Jetzt anfragen <span class="arr">→</span></a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontakt">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="label">Kontakt</div>
+      <h2>Sag <em>Hallo.</em></h2>
+      <p>Wir antworten persönlich. Keine Tickets, keine Bots — einfach Menschen, die Tische bauen, die Strom machen.</p>
+    </div>
+    <div class="contact">
+      <div class="contact-card reveal">
+        <div class="contact-item">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9 6 9-6M3 7v10a2 2 0 002 2h14a2 2 0 002-2V7M3 7l2-2h14l2 2"/></svg></div>
+          <div><h6>E-Mail</h6><a href="mailto:info@heitch-inno.de">info@heitch-inno.de</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92V21a1 1 0 01-1.1 1A19 19 0 012 4.1 1 1 0 013 3h4.09a1 1 0 011 .75l1 4a1 1 0 01-.27 1L7.21 10.21a16 16 0 006.58 6.58l1.46-1.61a1 1 0 011-.27l4 1a1 1 0 01.75 1z"/></svg></div>
+          <div><h6>Telefon</h6><a href="tel:+4911748632112">+49 11748632112</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><h6>Hauptsitz</h6><p>HeiTech Innovation GbR · Schwäbische Alb</p></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3 style="font-family:'Fraunces',serif;font-size:32px;font-weight:600;letter-spacing:-.02em;margin-bottom:18px;line-height:1.1">Bereit für deinen<br>eigenen Sonnentisch?</h3>
+        <p style="color:rgba(255,248,236,.7);line-height:1.6;margin-bottom:26px">Schreib uns Maße, Standort und Vorlieben — wir melden uns innerhalb von 24 Stunden mit einem persönlichen Vorschlag.</p>
+        <a class="btn primary" href="mailto:info@heitch-inno.de?subject=Anfrage Tischkraftwerk">Anfrage starten <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <div class="logo"><span class="mark"></span>Tischkraftwerk</div>
+    <small>© HeiTech Innovation GbR · Alle Rechte vorbehalten</small>
+    <ul>
+      <li><a href="#">Impressum</a></li>
+      <li><a href="#">Datenschutz</a></li>
+      <li><a href="#">AGB</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  // ===== build sun rays =====
+  (function(){
+    const g = document.getElementById('rays');
+    const count = 16;
+    for(let i=0;i<count;i++){
+      const a = (i/count)*Math.PI*2;
+      const x1 = 300 + Math.cos(a)*150;
+      const y1 = 300 + Math.sin(a)*150;
+      const x2 = 300 + Math.cos(a)*(240 + (i%2?20:0));
+      const y2 = 300 + Math.sin(a)*(240 + (i%2?20:0));
+      const r = document.createElementNS('http://www.w3.org/2000/svg','line');
+      r.setAttribute('x1',x1);r.setAttribute('y1',y1);
+      r.setAttribute('x2',x2);r.setAttribute('y2',y2);
+      r.setAttribute('stroke','#ffb347');
+      r.setAttribute('stroke-width', i%2?3:5);
+      r.setAttribute('stroke-linecap','round');
+      r.setAttribute('class','ray');
+      r.style.animationDelay = (i*0.08)+'s';
+      g.appendChild(r);
+    }
+  })();
+
+  // ===== floating sparks =====
+  (function(){
+    const field = document.getElementById('sparkfield');
+    for(let i=0;i<14;i++){
+      const s = document.createElement('div');
+      s.className = 'spark';
+      s.style.left = Math.random()*100 + '%';
+      s.style.top = '100%';
+      s.style.animationDelay = (Math.random()*9) + 's';
+      s.style.animationDuration = (7 + Math.random()*6) + 's';
+      s.style.opacity = .3 + Math.random()*.6;
+      s.style.width = s.style.height = (3+Math.random()*5)+'px';
+      field.appendChild(s);
+    }
+  })();
+
+  // ===== cursor light =====
+  const cl = document.querySelector('.cursor-light');
+  window.addEventListener('mousemove', e=>{
+    cl.style.setProperty('--mx', e.clientX+'px');
+    cl.style.setProperty('--my', e.clientY+'px');
+  });
+
+  // ===== card tilt + radial glow =====
+  document.querySelectorAll('[data-tilt]').forEach(card=>{
+    card.addEventListener('mousemove', e=>{
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--cx', (e.clientX-r.left)+'px');
+      card.style.setProperty('--cy', (e.clientY-r.top)+'px');
+    });
+  });
+
+  // ===== nav scroll =====
+  const nav = document.getElementById('nav');
+  const prog = document.getElementById('prog');
+  window.addEventListener('scroll', ()=>{
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (window.scrollY/h*100) + '%';
+    // background warmth shifts as you scroll
+    const t = Math.min(1, window.scrollY/2000);
+    document.body.style.background = `linear-gradient(${180-t*30}deg, #0b0f1a, #${(20+t*10).toString(16).padStart(2,'0')}1c2c)`;
+  });
+
+  // ===== reveal on scroll =====
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // ===== count up =====
+  const cio = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseInt(el.dataset.count,10);
+      let cur = 0;
+      const step = Math.max(1, Math.round(target/60));
+      const t = setInterval(()=>{
+        cur += step;
+        if(cur>=target){cur=target;clearInterval(t)}
+        el.textContent = cur.toLocaleString('de-DE');
+      },24);
+      cio.unobserve(el);
+    });
+  },{threshold:.5});
+  document.querySelectorAll('.num').forEach(n=>cio.observe(n));
+</script>
+</body>
+</html>
